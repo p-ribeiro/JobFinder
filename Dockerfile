@@ -8,8 +8,9 @@ ENV PYTHONUNBUFFERED=1 \
 RUN python -m venv ${VENV_DIR} \
     && ${VENV_DIR}/bin/python -m pip install --upgrade pip setuptools wheel
 
-COPY pyproject.toml uv.lock ./
+COPY pyproject.toml uv.lock entrypoint.sh ./
 
+RUN chmod +x /app/entrypoint.sh
 
 RUN ${VENV_DIR}/bin/pip install uv \
     && ${VENV_DIR}/bin/uv sync --frozen
