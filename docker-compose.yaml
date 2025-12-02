@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./job-saas/db.sqlite3:/app/db.sqlite3
+    ports:
+      - "8000:8000"
+    restart: always
+    command: uv run python manage.py runserver 0.0.0.0:8000
+
+  redis:
+    image: redis:latest
+    restart: always
+
+  celery:
+    build: .
+    env_file:
+      - .env
+    restart: always
+    depends_on:
+      - redis
+    command: uv run celery -A core worker --loglevel=info --concurrency=2
